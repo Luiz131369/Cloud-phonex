@@ -1,0 +1,900 @@
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cloud Phone</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+body{
+  background:#000;
+  color:#fff;
+  padding:20px;
+}
+
+.logo{
+  text-align:center;
+  font-size:38px;
+  font-weight:bold;
+  margin-top:40px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#777;
+  margin-top:10px;
+  margin-bottom:40px;
+}
+
+.card{
+  background:#111;
+  padding:20px;
+  border-radius:25px;
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  background:#222;
+  border:none;
+  padding:16px;
+  border-radius:18px;
+  color:white;
+  margin-bottom:15px;
+  font-size:16px;
+}
+
+button{
+  width:100%;
+  background:#2563eb;
+  border:none;
+  padding:16px;
+  border-radius:18px;
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+.secondary{
+  background:#222;
+}
+
+#home{
+  display:none;
+}
+
+.online{
+  background:#16a34a;
+  padding:5px 12px;
+  border-radius:20px;
+  display:inline-block;
+  margin-top:10px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.screen{
+  height:300px;
+  background:#000;
+  border:1px solid #333;
+  border-radius:20px;
+  margin-top:20px;
+  overflow:hidden;
+}
+
+.user{
+  color:#888;
+  margin-top:10px;
+  margin-bottom:20px;
+  text-align:center;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:20px;
+}
+
+.gridBtn{
+  background:#111;
+  padding:20px;
+  border-radius:20px;
+  text-align:center;
+  font-weight:bold;
+}
+
+.bottomBar{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:#111;
+  display:flex;
+  justify-content:space-around;
+  padding:18px;
+  border-top:1px solid #222;
+}
+
+.bottomItem{
+  color:white;
+  font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<div id="menuButton"
+
+onclick="abrirMenu()"
+
+style="
+position:fixed;
+top:20px;
+left:20px;
+font-size:30px;
+z-index:1000;
+cursor:pointer;
+"
+>
+
+☰
+
+</div>
+
+<div id="menu"
+
+style="
+position:fixed;
+top:0;
+left:-260px;
+width:250px;
+height:100%;
+background:#111;
+padding:20px;
+transition:0.3s;
+z-index:999;
+"
+>
+
+<h2 style="margin-top:40px;">
+Cloud Phone
+</h2>
+
+<div style="margin-top:40px;">
+
+<p style="margin-bottom:25px;">
+🏠 Dashboard
+</p>
+
+<p style="margin-bottom:25px;">
+👤 Perfil
+</p>
+
+<p style="margin-bottom:25px;">
+📱 Cloud Phones
+</p>
+
+<p style="margin-bottom:25px;">
+⚙ Configurações
+</p>
+
+</div>
+
+<button
+onclick="fecharMenu()"
+class="secondary"
+>
+Fechar
+</button>
+
+</div>
+
+<!-- LOGIN -->
+
+<div id="login">
+
+  <div class="logo">
+    Cloud Phone
+  </div>
+
+  <div class="subtitle">
+    Android Virtual na Nuvem
+  </div>
+
+  <div class="card">
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Seu email"
+    >
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Sua senha"
+    >
+
+    <button onclick="login()">
+      Entrar
+    </button>
+
+    <button
+      class="secondary"
+      onclick="register()"
+    >
+      Criar Conta
+    </button>
+
+  </div>
+
+</div>
+
+<!-- HOME -->
+
+<div id="home">
+
+<div
+id="perfilCard"
+
+style="
+background:#111;
+padding:20px;
+border-radius:25px;
+margin-bottom:20px;
+text-align:center;
+"
+>
+
+<div
+style="
+width:90px;
+height:90px;
+background:#2563eb;
+border-radius:50%;
+margin:auto;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:38px;
+font-weight:bold;
+"
+id="avatar"
+>
+
+U
+
+</div>
+
+<h2
+style="
+margin-top:15px;
+"
+id="perfilNome"
+>
+Usuário
+</h2>
+
+<p
+style="
+color:#777;
+margin-top:10px;
+"
+id="perfilEmail"
+>
+email@email.com
+</p>
+
+<div
+style="
+margin-top:20px;
+background:#1a1a1a;
+padding:15px;
+border-radius:20px;
+"
+>
+
+<p>
+Plano:
+<span id="perfilPlano">
+FREE
+</span>
+</p>
+
+<p style="margin-top:10px;">
+ID:
+<span id="perfilID">
+0001
+</span>
+</p>
+
+<p style="margin-top:10px;">
+Online:
+<span id="tempoOnline">
+0 min
+</span>
+</p>
+
+</div>
+
+</div>
+
+  <div class="logo">
+    Cloud Phone
+  </div>
+
+  <div class="user" id="userEmail">
+  </div>
+
+<div
+id="planBox"
+style="
+background:#111;
+padding:15px;
+border-radius:20px;
+margin-bottom:20px;
+text-align:center;
+"
+>
+
+<h3>
+Plano Atual
+</h3>
+
+<div
+id="planName"
+style="
+margin-top:10px;
+font-size:22px;
+font-weight:bold;
+color:#22c55e;
+"
+>
+FREE
+</div>
+
+</div>
+
+  <div class="card">
+
+    <h2>Meu Android</h2>
+
+<div
+style="
+margin-top:20px;
+background:#1a1a1a;
+padding:15px;
+border-radius:20px;
+"
+>
+
+<h3 style="margin-bottom:15px;">
+Status do Servidor
+</h3>
+
+<div style="
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+">
+
+<span>
+CPU
+</span>
+
+<span id="cpu">
+43%
+</span>
+
+</div>
+
+<div style="
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+">
+
+<span>
+RAM
+</span>
+
+<span id="ram">
+61%
+</span>
+
+</div>
+
+<div style="
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+">
+
+<span>
+PING
+</span>
+
+<span id="ping">
+23ms
+</span>
+
+</div>
+
+<div style="
+display:flex;
+justify-content:space-between;
+">
+
+<span>
+FPS
+</span>
+
+<span id="fps">
+60
+</span>
+
+</div>
+
+</div>
+
+    <div class="online">
+      ONLINE
+    </div>
+
+<div class="screen">
+
+  <video
+    autoplay
+    muted
+    loop
+    playsinline
+    width="100%"
+    height="100%"
+    style="
+      border-radius:20px;
+      object-fit:cover;
+    "
+  >
+
+    <source
+      src="https://cdn.coverr.co/videos/coverr-man-playing-online-video-games-1560878106278?download=1080p"
+      type="video/mp4"
+    >
+
+  </video>
+
+</div>
+
+<button onclick="conectarAndroid()">
+  Conectar Agora
+</button>
+
+<div id="status"
+style="
+margin-top:15px;
+text-align:center;
+color:#777;
+">
+</div>
+
+<button
+style="
+background:#f59e0b;
+"
+onclick="upgradePlano()"
+>
+Upgrade Premium
+</button>
+
+    <button
+      class="secondary"
+      onclick="logout()"
+    >
+      Sair
+    </button>
+
+  </div>
+
+<div class="card">
+
+  <h2>
+    Painel Admin
+  </h2>
+
+  <div
+  style="
+  margin-top:20px;
+  background:#1a1a1a;
+  padding:15px;
+  border-radius:20px;
+  ">
+
+    <p>
+      Usuários Online:
+      <span id="onlineUsers">
+        1
+      </span>
+    </p>
+
+    <p style="margin-top:10px;">
+      Plano:
+      <span id="adminPlano">
+        FREE
+      </span>
+    </p>
+
+    <p style="margin-top:10px;">
+      Servidor:
+      <span style="color:#22c55e;">
+        ONLINE
+      </span>
+    </p>
+
+  </div>
+
+</div>
+
+<div class="grid">
+
+<div
+class="gridBtn"
+onclick="uploadAPK()"
+>
+  Upload APK
+</div>
+
+<div class="gridBtn">
+Reiniciar
+</div>
+
+<div class="gridBtn">
+Multi Touch
+</div>
+
+<div class="gridBtn">
+Config
+</div>
+
+</div>
+
+</div>
+
+<div class="bottomBar">
+
+<div class="bottomItem">
+Home
+</div>
+
+<div class="bottomItem">
+Cloud
+</div>
+
+<div class="bottomItem">
+Perfil
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyBrO9MaYwIMqx5PQFZ1ZpSR6AYwvahhkYs",
+
+  authDomain: "cloud-phone-68a17.firebaseapp.com",
+
+  projectId: "cloud-phone-68a17",
+
+  storageBucket: "cloud-phone-68a17.firebasestorage.app",
+
+  messagingSenderId: "424491683927",
+
+  appId: "1:424491683927:web:cd309b67fbdccc3c50d312"
+
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.abrirMenu = function(){
+
+  document.getElementById(
+    'menu'
+  ).style.left='0';
+
+}
+
+window.fecharMenu = function(){
+
+  document.getElementById(
+    'menu'
+  ).style.left='-260px';
+
+}
+
+window.uploadAPK = function(){
+
+  alert(
+    'APK enviado para o Cloud Phone 🚀'
+  );
+
+}
+
+window.upgradePlano = function(){
+
+  document.getElementById(
+    'planName'
+  ).innerHTML='PREMIUM';
+
+  document.getElementById(
+    'perfilPlano'
+  ).innerHTML='PREMIUM';
+
+  document.getElementById(
+    'adminPlano'
+  ).innerHTML='PREMIUM';
+
+  alert(
+    'Plano atualizado para PREMIUM 🚀'
+  );
+
+}
+
+window.conectarAndroid = function(){
+
+  const status =
+    document.getElementById('status');
+
+  status.innerHTML =
+    'Conectando ao Android...';
+
+  setTimeout(()=>{
+
+    status.innerHTML =
+      'Iniciando servidor...';
+
+  },2000);
+
+  setTimeout(()=>{
+
+    status.innerHTML =
+      'Streaming iniciado ✅';
+
+  },4000);
+
+}
+
+window.register = function(){
+
+  const email =
+    document.getElementById('email').value;
+
+  const password =
+    document.getElementById('password').value;
+
+  createUserWithEmailAndPassword(auth,email,password)
+
+  .then(async(userCredential) => {
+
+    const user = userCredential.user;
+
+    await setDoc(
+
+      doc(db,"users",user.uid),
+
+      {
+
+        email:user.email,
+
+        plano:"FREE",
+
+        online:true,
+
+        createdAt:Date.now()
+
+      }
+
+    );
+
+    alert('Conta criada com sucesso');
+
+  })
+
+  .catch((error) => {
+
+    alert(error.message);
+
+  });
+
+}
+
+window.login = function(){
+
+  const email =
+    document.getElementById('email').value;
+
+  const password =
+    document.getElementById('password').value;
+
+  signInWithEmailAndPassword(auth,email,password)
+
+  .then(() => {
+
+    alert('Login realizado');
+
+  })
+
+  .catch((error) => {
+
+    alert(error.message);
+
+  });
+
+}
+
+window.logout = function(){
+
+  signOut(auth);
+
+}
+
+let minutos = 0;
+
+setInterval(()=>{
+
+  minutos++;
+
+  const tempo = document.getElementById(
+    'tempoOnline'
+  );
+
+  if(tempo){
+    tempo.innerHTML = minutos + ' min';
+  }
+
+},60000);
+
+setInterval(()=>{
+
+  const users =
+    Math.floor(
+      Math.random()*20+1
+    );
+
+  const onlineUsers = document.getElementById(
+    'onlineUsers'
+  );
+
+  if(onlineUsers){
+    onlineUsers.innerHTML = users;
+  }
+
+},3000);
+
+setInterval(()=>{
+
+  const cpu = document.getElementById('cpu');
+  const ram = document.getElementById('ram');
+  const ping = document.getElementById('ping');
+  const fps = document.getElementById('fps');
+
+  if(cpu){
+    cpu.innerHTML =
+      Math.floor(Math.random()*40+40) + '%';
+  }
+
+  if(ram){
+    ram.innerHTML =
+      Math.floor(Math.random()*30+50) + '%';
+  }
+
+  if(ping){
+    ping.innerHTML =
+      Math.floor(Math.random()*20+15) + 'ms';
+  }
+
+  if(fps){
+    fps.innerHTML =
+      Math.floor(Math.random()*5+58);
+  }
+
+},2000);
+
+onAuthStateChanged(auth,(user)=>{
+
+  if(user){
+
+    document.getElementById('login').style.display='none';
+
+    document.getElementById('home').style.display='block';
+
+    document.getElementById('userEmail').innerText =
+      user.email;
+
+    document.getElementById(
+      'perfilEmail'
+    ).innerText =
+      user.email;
+
+    document.getElementById(
+      'perfilNome'
+    ).innerText =
+      user.email.split('@')[0];
+
+    document.getElementById(
+      'avatar'
+    ).innerText =
+      user.email.charAt(0).toUpperCase();
+
+    document.getElementById(
+      'perfilID'
+    ).innerText =
+      Math.floor(
+        Math.random()*9999
+      );
+
+    document.getElementById(
+      'perfilPlano'
+    ).innerText =
+      'FREE';
+
+    document.getElementById(
+      'adminPlano'
+    ).innerText =
+      'FREE';
+
+  }else{
+
+    document.getElementById('login').style.display='block';
+
+    document.getElementById('home').style.display='none';
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
+```
